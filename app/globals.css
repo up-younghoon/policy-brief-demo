@@ -1,0 +1,80 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a2138;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "ss06";
+  letter-spacing: -0.01em;
+}
+
+@layer components {
+  .citation {
+    @apply inline cursor-pointer text-teal-600 underline decoration-teal-300
+           decoration-1 underline-offset-2 transition-colors hover:text-teal-700
+           hover:decoration-teal-500;
+  }
+
+  .needs-review {
+    @apply rounded bg-navy-50 px-1 italic text-navy-500;
+  }
+
+  .warn-box {
+    @apply rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900;
+  }
+
+  .section-card {
+    @apply rounded-2xl border border-navy-100 bg-white p-7 shadow-[0_1px_3px_rgba(26,33,56,0.04)];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-upstage-500
+           px-5 py-3 text-sm font-semibold text-white transition-all
+           hover:bg-upstage-600 active:bg-upstage-700
+           disabled:cursor-not-allowed disabled:bg-navy-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-navy-200
+           bg-white px-4 py-2.5 text-sm font-medium text-navy-700 transition-all
+           hover:border-navy-300 hover:bg-navy-50;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-navy-200
+           bg-white px-3 py-1 text-xs font-medium text-navy-700
+           transition-colors hover:border-upstage-300 hover:bg-upstage-50 hover:text-upstage-700;
+  }
+
+  .chip-active {
+    @apply border-upstage-500 bg-upstage-500 text-white hover:border-upstage-600 hover:bg-upstage-600 hover:text-white;
+  }
+}
+
+/* 커서 깜빡임 (스트리밍 타자 효과) */
+.streaming-cursor::after {
+  content: "▍";
+  margin-left: 2px;
+  color: #8157ff;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
